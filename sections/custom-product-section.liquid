@@ -1,0 +1,92 @@
+<section class="product-grid">
+
+  <div class="container">
+
+    <div class="section-header">
+      <h2>{{ section.settings.title }}</h2>
+      <p>{{ section.settings.subtitle }}</p>
+    </div>
+
+    <div class="grid">
+      {% for product in collections[section.settings.collection].products limit: 4 %}
+        
+        <div class="card">
+
+          <img 
+            src="{{ product.featured_image | image_url: width: 400 }}" 
+            width="{{ product.featured_image.width }}"
+            height="{{ product.featured_image.height }}"
+            alt="{{ product.title }}"
+            class="product-image"
+          >
+
+          <h3>{{ product.title }}</h3>
+
+          <p class="product-description">
+            {{ product.description | strip_html | truncate: 80 }}
+          </p>
+
+          <p class="price">{{ product.price | money }}</p>
+
+          <form method="post" action="{{ routes.cart_add_url }}">
+            <input type="hidden" name="id" value="{{ product.variants.first.id }}">
+            <button type="submit" class="btn">
+              ADD TO CART
+            </button>
+          </form>
+
+        </div>
+
+      {% endfor %}
+    </div>
+
+    <div class="shop-all">
+      <a href="{{ collections[section.settings.collection].url }}" class="btn-secondary">
+        SHOP ALL
+      </a>
+    </div>
+
+  </div>
+
+</section>
+
+
+{% stylesheet %}
+  
+  .container {
+    display: flex; 
+    flex-direction: column;
+    align-items: center;
+  }
+
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Product Grid Custom",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Título",
+      "default": "Endless Support for Every Health Journey"
+    },
+    {
+      "type": "textarea",
+      "id": "subtitle",
+      "label": "Subtítulo",
+      "default": "VitaLuxe supplements are crafted with your future in mind—formulated by experts, rooted in science, and designed to work as hard as you do. Because your health deserves nothing less."
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Colección"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Product Grid Custom"
+    }
+  ]
+}
+{% endschema %}
